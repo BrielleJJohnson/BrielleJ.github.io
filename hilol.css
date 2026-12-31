@@ -1,0 +1,92 @@
+.carousel-3d {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    overflow: hidden;
+    perspective: 1200px;
+}
+
+.carousel-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+/* The Base Card */
+.card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* Adjust these dimensions to fit your layout */
+    width: 300px;
+    height: 440px;
+    margin: -220px 0 0 -150px;
+
+        /* 1. Semi-transparent fill */
+        background: rgba(255, 255, 255, 0.08);
+
+         /*Frosted blur*/
+        backdrop-filter: blur(12px) saturate(160%);
+        -webkit-backdrop-filter: blur(12px) saturate(160%);
+
+        /* 3. Crisp 1px border & inner light highlight */
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.2),          /* Outer drop shadow for depth */
+                inset 0 1px 0 rgba(255, 255, 255, 0.4); /* 1px top inner highlight */
+
+        border-radius: 16px;
+        padding: 24px;
+        text-align: center;
+
+    /* The smooth transition for the swap */
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.6s ease,
+    filter 0.6s ease,
+    z-index 0s;
+    will-change: transform, opacity;
+}
+
+.card[data-slot="center"] {
+    transform: translateX(0) translateZ(0) rotateY(0deg) scale(1);
+    opacity: 1;
+    z-index: 5;
+    filter: brightness(1);
+}
+
+
+.card[data-slot="left"] {
+    transform: translateX(-160px) translateZ(-100px) rotateY(15deg) scale(0.85);
+    opacity: 1;
+    z-index: 4;
+    filter: brightness(0.6); /* Darkens it so the center card pops */
+}
+
+
+.card[data-slot="right"] {
+    transform: translateX(160px) translateZ(-100px) rotateY(-15deg) scale(0.85);
+    opacity: 1;
+    z-index: 4;
+    filter: brightness(0.6);
+}
+
+.card[data-slot="hidden"] {
+    transform: translateX(0) translateZ(-200px) rotateY(0deg) scale(0.7);
+    opacity: 0;
+    z-index: 1;
+}
+
+
+.carousel-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 20%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+}
+.carousel-zone-left  { left: 0; }
+.carousel-zone-right { right: 0; }

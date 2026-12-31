@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Carousel Test</title>
+    <link rel="stylesheet" href="hilol.css">
+</head>
+<body>
+<div class="carousel-3d" id="project-carousel">
+    <div class="carousel-stage">
+        <div class="card" data-index="0">
+            <p><b>Solo Drone Repair for SMU’s Engineering Department: <br>
+            </b>Performed precision soldering to repair connections and recalibrated sensors,
+                restoring the drone to full operational status within 48 hours.</p>
+            <video controls muted width="180" height="300">
+                <source src="Project3.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="card" data-index="1">
+            <p><b>Cafe Finder App (Java):<br></b> For my independent Java project, I built a web app that helps people find cafes based on what they actually care about, how close it is, and what vibe the cafes inherit. The app pulls cafe data from a JSON database and filters results by proximity and ambiance, so instead of scrolling through a map, a user can just type in what they're looking for and get a ranked list. I designed the backend to separate the data parsing from the search logic, which made it easier to test and gave me room to add features later like saved favorites or reviews. Building this taught me a lot about working with JSON, structuring classes cleanly, and turning a small everyday annoyance of not knowing where to study into something functional. It was my first project where I had to think about architecture, not just getting code to run.</p>
+
+        </div>
+        <div class="card" data-index="2">
+            <p><b>STEM Outreach Speaker : Cybersecurity & Careers in STEM:<br></b> Flew across the country to speak at a high school in my home state, leading a session for girls my age and older on cybersecurity basics and the range of careers available in STEM. Focused on making technical fields feel accessible and showing students that these paths are open to them.</p> <br><br>
+            <video controls muted width="300" height="150">
+                <source src="Project2.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="card" data-index="3">
+            <b>Shift Register Counters (Johnson &amp; Ring) | Lab Project</b> <br>
+            <p>Built and tested Johnson and Ring shift register circuits, identifying the Johnson counter's inverted LSB feedback (QD') as the key difference from the Ring counter's direct feedback. Isolated a faulty QA output pin causing inconsistent sequencing through systematic troubleshooting, while the Ring circuit performed as expected.</p>
+            <video controls muted width="175" height="275">
+                <source src="Project0.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="card" data-index="4">
+            <b>Heartbeat Compatibility Monitor | Soldering &amp; Circuit Project</b>
+            <br>
+            <p>Designed and soldered a heartbeat monitor circuit that compares two separate pulse inputs to "test compatibility." The circuit uses signal processing logic to evaluate the timing and rhythm of both pulses, outputting a visual LED pulsation when the two signals are in sync. This project strengthened my precision soldering skills on a compact board while demonstrating how analog pulse signals can be processed to create an interactive, logic-based output.</p>
+            <video controls muted width="200" height="200">
+                <source src="Project4.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+    <button class="carousel-zone carousel-zone-left" aria-label="Previous"></button>
+    <button class="carousel-zone carousel-zone-right" aria-label="Next"></button>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const carousel = document.getElementById('project-carousel');
+        if (!carousel) return;
+
+        const cards = Array.from(carousel.querySelectorAll('.card'));
+        const zoneLeft  = carousel.querySelector('.carousel-zone-left');
+        const zoneRight = carousel.querySelector('.carousel-zone-right');
+        const N = cards.length;
+        let center = 0;
+
+        function render() {
+            cards.forEach((card, i) => {
+                let offset = i - center;
+                if (offset >  N / 2) offset -= N;
+                if (offset < -N / 2) offset += N;
+
+                let slot;
+                if (offset === 0)       slot = 'center';
+                else if (offset === -1) slot = 'left';
+                else if (offset === 1)  slot = 'right';
+                else                    slot = 'hidden';
+
+                card.dataset.slot = slot;
+            });
+        }
+
+        function next() { center = (center + 1) % N; render(); }
+        function prev() { center = (center - 1 + N) % N; render(); }
+
+        function armAdvance(zone, action) {
+            let timer = null;
+            let holdInterval = null;
+
+            const clearAll = () => {
+                if (timer) { clearTimeout(timer); timer = null; }
+                if (holdInterval) { clearInterval(holdInterval); holdInterval = null; }
+            };
+
+            zone.addEventListener('mouseenter', () => {
+                timer = setTimeout(() => {
+                    action();
+                    holdInterval = setInterval(action, 2000);
+                }, 2000);
+            });
+
+            zone.addEventListener('mouseleave', clearAll);
+            zone.addEventListener('click', () => { clearAll(); action(); });
+        }
+
+        armAdvance(zoneRight, next);
+        armAdvance(zoneLeft, prev);
+
+        render();
+    });
+</script>
+</body>
+</html>
+
+<!--<a href="#TOP" class="fragmentAnchor"><div>-->
+<!--    <h2 id = "PandI"><u>PROJECTS</u> &amp INVOLVEMENT</h2>-->
+<!--    <div class="forwardCard">-->
+<!--        <b>National Society of Black Engineers (NSBE), NYIT &#124 Secretary &#124 Sept 2025–Present</b>-->
+<!--        <p><small>&emsp; COUNTER SERVICE ASSOCIATE &#124 AUG 2025–PRESENT-->
+<!--        </small></p>-->
+<!--        <ol type="a">-->
+<!--            Manage documentation and correspondence for 50+ members; coordinate professional development events and secure funding for national convention attendance.-->
+<!--        </ol>-->
+<!--        <ol>-->
+<!--            Revamped chapter filing system, reducing administrative time by 20%.-->
+<!--        </ol>-->
+<!--    </div>-->
+<!--    <div class="forwardCard">-->
+<!--        <b>Black Student Union (BSU), NYIT &#124 Senator &#124 Sept 2025–Present</b>-->
+<!--        <p><small>&emsp; COUNTER SERVICE ASSOCIATE &#124 AUG 2025–PRESENT-->
+<!--        </small></p>-->
+<!--        <ol type="a">-->
+<!--            Elected to represent 100+ students in student government; advocate for resources and draft legislation to improve campus inclusivity.-->
+<!--        </ol>-->
+<!--        <ol>-->
+<!--            Liaise between BSU and faculty administration to drive collaborative events.-->
+<!--        </ol>-->
+<!--    </div>-->
+<!--    <div class="forwardCard">-->
+<!--        <p><b>Solo Drone Repair for SMU’s Engineering Department: </b>Performed precision soldering to repair connections and recalibrated sensors, restoring the drone to full operational status within 48 hours.</p> <br>-->
+
+<!--        <p><b>Custom PC Builds:</b>Designed and assembled 3 custom PCs for friends/family; troubleshot POST issues and driver conflicts.</p> <br>-->
+
+<!--        <p><b>Cafe Finder App (Java): </b>Developed web app pulling from JSON database to locate cafes by proximity and ambiance.</p> <br>-->
+<!--    </div>-->
+<!--</div>-->
+<!--</a>-->

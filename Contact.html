@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Me!</title>
+    <link rel="stylesheet" href="forms.css">
+</head>
+<body>
+Contact me Anytime: <br>
+
+<form>
+    <fieldset>
+        <legend>
+            Why are you reaching me?
+        </legend>
+        Job Offer <input
+            type="radio"
+            name="department"
+            id="Sales"
+            value="Sales"
+            required="required"
+            tabIndex="1">
+        <br>
+        Consult <input
+            type="radio"
+            name="department"
+            id="Support"
+            value="Support"
+            required="required"
+            tabIndex="2">
+        <br>
+        Networking <input
+            type="radio"
+            name="department"
+            id="Shipping"
+            value="Shipping"
+            required="required"
+            tabIndex="3">
+    </fieldset>
+
+<!--    <label for="department">Select a Department</label>-->
+<!--    <select size="1" name="department" id="department" required = "required">-->
+<!--        <option>-->
+<!--            Consult-->
+<!--        </option>-->
+<!--        <option>-->
+<!--            Support-->
+<!--        </option>-->
+<!--        <option>-->
+<!--            Shipping-->
+<!--        </option>-->
+<!--    </select>-->
+
+    <fieldset>
+        <legend>
+            Information
+        </legend>
+        <label for="name">Name</label>
+        <input type="text"
+               name="name"
+               id="name"
+               tabindex="7">
+        <br>
+        <label for="email">Email</label>
+        <input type="email"
+               name="email"
+               id="email"
+               tabindex="6">
+        <br>
+        <label for="phone">Phone</label>
+        <input type="tel"
+               name="phone"
+               id="phone"
+               tabindex="7">
+        <br>
+        <label for="service">Date of Interest</label>
+        <input type="date"
+               name="service"
+               id="service"
+               tabindex="8">
+        <br>
+        <label for="inquiry">Additional Information</label>
+        <textarea
+                id="inquiry"
+                name="Inquiry"
+                rows="2"
+                cols="50"
+                required="required"
+                tabindex="9"
+                placeholder="Enter your inquiry here">
+    </textarea>
+    </fieldset>
+    <div>
+        <input type="submit" name="submit" id="submit">
+    </div>
+    <div>
+        <input type="reset" name="reset" id="reset">
+    </div>
+</form>
+</body>
+</html>
